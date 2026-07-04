@@ -40,6 +40,8 @@ import {
 
 const focusIcons = [Shield, LineChart, Brain, Gauge, GitBranch, Target];
 const metricIcons = [Briefcase, Users, TrendingUp, Code, DollarSign];
+const featuredProjects = projects.filter((project) => project.featured);
+const additionalProjects = projects.filter((project) => !project.featured);
 
 const accentStyles = {
   green: {
@@ -438,12 +440,10 @@ export default function Home() {
 
       <Section id="projects" eyebrow="Selected Work" title="Projects">
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <article
               key={project.title}
-              className={`group flex h-full flex-col overflow-hidden rounded-lg border bg-white/[0.025] transition hover:-translate-y-1 hover:bg-white/[0.045] ${
-                project.featured ? "border-green-300/35" : "border-white/10 hover:border-white/25"
-              }`}
+              className="group flex h-full flex-col overflow-hidden rounded-lg border border-green-300/35 bg-white/[0.025] transition hover:-translate-y-1 hover:bg-white/[0.045]"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
                 <Image
@@ -456,11 +456,9 @@ export default function Home() {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  {project.featured && (
-                    <span className="rounded-full border border-green-300/30 px-2.5 py-1 text-xs font-medium text-green-300">
-                      Featured
-                    </span>
-                  )}
+                  <span className="rounded-full border border-green-300/30 px-2.5 py-1 text-xs font-medium text-green-300">
+                    Featured
+                  </span>
                   <span className="text-xs text-slate-500">{project.tags[0]}</span>
                 </div>
                 <h3 className="text-xl font-semibold">{project.title}</h3>
@@ -494,6 +492,39 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 border-t border-white/10 pt-8">
+          <h3 className="text-lg font-semibold text-white">Additional Projects</h3>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {additionalProjects.map((project) => (
+              <article
+                key={project.title}
+                className="flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.045]"
+              >
+                <h4 className="text-lg font-semibold text-white">{project.title}</h4>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-white/10 px-2 py-1 text-xs text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 text-sm leading-6 text-slate-400">{project.impact}</p>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-sm font-medium text-slate-200 transition hover:text-white"
+                >
+                  View Source <ArrowUpRight size={15} />
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </Section>
 

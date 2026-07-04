@@ -161,7 +161,7 @@ export const projects = [
   {
     title: "Risk Monitoring System",
     image: "/risk-monitoring.png",
-    featured: false,
+    featured: true,
     tags: ["Python", "Data Analysis"],
     description:
       "Built a volatility monitoring system that tracks market conditions and triggers alerts from predefined risk thresholds.",
@@ -191,7 +191,7 @@ export const projects = [
   {
     title: "Banking Logging System",
     image: "/banking-logging.png",
-    featured: false,
+    featured: true,
     tags: ["Java", "Logging", "File Handling"],
     description:
       "Designed a Java application with structured logging, file handling, and configurable levels for transaction monitoring.",
