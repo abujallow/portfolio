@@ -9,6 +9,14 @@ export const metadata = {
     description:
       "Projects, experience, and leadership at the intersection of finance, data science, risk, operations, and technology.",
     type: "website",
+    images: [
+      {
+        url: "https://abubakrjallow.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Abubakr Jallow - Finance, Data Science, and Risk Intelligence",
+      },
+    ],
   },
 };
 
