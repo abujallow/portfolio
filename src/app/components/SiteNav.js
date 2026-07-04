@@ -10,6 +10,7 @@ const navItems = [
   { label: "Experience", hash: "experience" },
   { label: "Leadership", hash: "leadership" },
   { label: "Projects", hash: "projects" },
+  { label: "Varyn", hash: "varyn" },
   { label: "Contact", hash: "contact" },
 ];
 
@@ -24,12 +25,12 @@ export default function SiteNav({ active = "home" }) {
           <Link href="/" className="text-xl font-bold tracking-tight" aria-label="Abubakr Jallow home">
             AJ.
           </Link>
-          <p className="hidden max-w-[44rem] truncate text-sm tracking-wide text-slate-300 lg:block">
+          <p className="hidden max-w-[44rem] truncate text-sm tracking-wide text-slate-300 xl:block">
             {philosophy}
           </p>
         </div>
 
-        <div className="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <div className="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex">
           <Link href="/" className={active === "home" ? "text-white" : "transition hover:text-white"}>
             Home
           </Link>
@@ -38,6 +39,14 @@ export default function SiteNav({ active = "home" }) {
               {item.label}
             </Link>
           ))}
+          <a
+            href="https://varyn-ai.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md border border-white/70 px-4 py-2 text-sm text-white transition hover:bg-white hover:text-black"
+          >
+            Varyn
+          </a>
           <a
             href="/resume.pdf"
             target="_blank"
@@ -53,14 +62,14 @@ export default function SiteNav({ active = "home" }) {
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="rounded-md border border-white/15 p-2 text-slate-200 md:hidden"
+          className="rounded-md border border-white/15 p-2 text-slate-200 lg:hidden"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t border-white/10 px-5 pb-5 text-sm font-medium text-slate-300 md:hidden">
+        <div className="border-t border-white/10 px-5 pb-5 text-sm font-medium text-slate-300 lg:hidden">
           <div className="grid gap-3">
             <Link href="/" onClick={() => setOpen(false)} className="py-1 text-white">
               Home
@@ -75,14 +84,24 @@ export default function SiteNav({ active = "home" }) {
                 {item.label}
               </Link>
             ))}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 w-fit rounded-md border border-white/70 px-4 py-2 text-white"
-            >
-              Resume
-            </a>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <a
+                href="https://varyn-ai.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-white/70 px-4 py-2 text-white transition hover:bg-white hover:text-black"
+              >
+                Varyn
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-white/70 px-4 py-2 text-white transition hover:bg-white hover:text-black"
+              >
+                Resume
+              </a>
+            </div>
           </div>
         </div>
       )}

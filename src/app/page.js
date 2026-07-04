@@ -433,6 +433,70 @@ export default function Home() {
         </div>
       </Section>
 
+      <Section id="varyn" eyebrow="Flagship Project" title="Varyn">
+        <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
+          <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.025]">
+            <Image
+              src="/varyn-lockup.png"
+              alt="Varyn AI Risk Intelligence Command System interface"
+              width={2048}
+              height={1536}
+              sizes="(max-width: 1024px) 100vw, 56vw"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+              AI Risk Intelligence Command System
+            </h3>
+            <p className="mt-5 leading-8 text-slate-400">
+              Varyn is a local-first AI risk intelligence system I designed, built, and deployed
+              end to end — the accumulation of everything I&apos;ve learned so far. It
+              cross-validates market, fundamental, macroeconomic, and regulatory data across four
+              independent sources, monitors risk proactively, operates under real safety rails,
+              and produces fully sourced, audit-ready risk memos a real decision-maker could use.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {[
+                "Live & Deployed",
+                "4 Independent Data Sources",
+                "Confirmation Gates & Audit Trails",
+                "Exportable Risk Memos",
+                "Proactive Risk Monitoring",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/40 hover:text-white"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://varyn-ai.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 font-semibold text-black transition hover:-translate-y-0.5 hover:bg-slate-200"
+              >
+                Try Varyn Live <ArrowUpRight size={17} />
+              </a>
+              <a
+                href="https://github.com/abujallow/varyn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-white/70 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-black"
+              >
+                View Source <Github size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section id="contact" eyebrow="Next Step" title="Contact">
         <div className="mx-auto max-w-3xl">
           <p className="mx-auto mb-9 max-w-2xl text-center leading-7 text-slate-400">
