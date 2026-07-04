@@ -9,8 +9,8 @@ const navItems = [
   { label: "About", hash: "about" },
   { label: "Experience", hash: "experience" },
   { label: "Leadership", hash: "leadership" },
-  { label: "Projects", hash: "projects" },
   { label: "Varyn", hash: "varyn" },
+  { label: "Projects", hash: "projects" },
   { label: "Contact", hash: "contact" },
 ];
 

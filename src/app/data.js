@@ -23,7 +23,7 @@ export const opportunityAreas = [
 export const experiences = [
   {
     company: "M&T Bank",
-    role: "SPOC Summer Analyst",
+    role: "SPOC Analyst Intern",
     date: "Summer 2026",
     logo: "/mt.png",
     accent: "green",
@@ -129,7 +129,7 @@ export const proofMetrics = [
   { label: "Internships", value: "3+", detail: "Banking, public sector, and operations" },
   { label: "Residents Impacted", value: "20,000+", detail: "Operational frameworks for public service" },
   { label: "Efficiency Improvement", value: "75%", detail: "Measured process and workflow gains" },
-  { label: "Technical Projects", value: "6+", detail: "Finance, risk, data, and backend systems" },
+  { label: "Technical Projects", value: "7+", detail: "Finance, risk, data, and backend systems" },
   { label: "Budget Managed", value: "$50,000+", detail: "Cumulative campus leadership budget responsibility" },
 ];
 

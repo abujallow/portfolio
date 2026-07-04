@@ -372,67 +372,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Section id="projects" eyebrow="Selected Work" title="Projects">
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              className={`group flex h-full flex-col overflow-hidden rounded-lg border bg-white/[0.025] transition hover:-translate-y-1 hover:bg-white/[0.045] ${
-                project.featured ? "border-green-300/35" : "border-white/10 hover:border-white/25"
-              }`}
-            >
-              <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  {project.featured && (
-                    <span className="rounded-full border border-green-300/30 px-2.5 py-1 text-xs font-medium text-green-300">
-                      Featured
-                    </span>
-                  )}
-                  <span className="text-xs text-slate-500">{project.tags[0]}</span>
-                </div>
-                <h3 className="text-xl font-semibold">{project.title}</h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-md border border-white/10 px-2 py-1 text-xs text-slate-300">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-4 text-sm leading-6 text-slate-400">{project.description}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-300">
-                  <span className="font-semibold text-white">Why it matters:</span> {project.impact}
-                </p>
-                <ul className="mt-4 grid gap-2 text-sm leading-6 text-slate-400">
-                  {project.proof.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-300" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-fit items-center gap-2 rounded-md border border-white/40 px-4 py-2 text-sm font-medium transition hover:bg-white hover:text-black"
-                >
-                  GitHub <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Section>
-
       <Section id="varyn" eyebrow="Flagship Project" title="Varyn">
         <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
           <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.025]">
@@ -494,6 +433,67 @@ export default function Home() {
               </a>
             </div>
           </div>
+        </div>
+      </Section>
+
+      <Section id="projects" eyebrow="Selected Work" title="Projects">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className={`group flex h-full flex-col overflow-hidden rounded-lg border bg-white/[0.025] transition hover:-translate-y-1 hover:bg-white/[0.045] ${
+                project.featured ? "border-green-300/35" : "border-white/10 hover:border-white/25"
+              }`}
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  {project.featured && (
+                    <span className="rounded-full border border-green-300/30 px-2.5 py-1 text-xs font-medium text-green-300">
+                      Featured
+                    </span>
+                  )}
+                  <span className="text-xs text-slate-500">{project.tags[0]}</span>
+                </div>
+                <h3 className="text-xl font-semibold">{project.title}</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="rounded-md border border-white/10 px-2 py-1 text-xs text-slate-300">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 text-sm leading-6 text-slate-400">{project.description}</p>
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  <span className="font-semibold text-white">Why it matters:</span> {project.impact}
+                </p>
+                <ul className="mt-4 grid gap-2 text-sm leading-6 text-slate-400">
+                  {project.proof.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-300" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-fit items-center gap-2 rounded-md border border-white/40 px-4 py-2 text-sm font-medium transition hover:bg-white hover:text-black"
+                >
+                  GitHub <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </Section>
 
