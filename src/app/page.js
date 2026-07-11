@@ -392,11 +392,11 @@ export default function Home() {
               AI Risk Intelligence Command System
             </h3>
             <p className="mt-5 leading-8 text-slate-400">
-              Varyn is a local-first AI risk intelligence system I designed, built, and deployed
-              end to end, the accumulation of everything I&apos;ve learned so far. It
-              cross-validates market, fundamental, macroeconomic, and regulatory data across four
-              independent sources, monitors risk proactively, operates under real safety rails,
-              and produces fully sourced, audit-ready risk memos a real decision-maker could use.
+              Varyn is a local-first AI risk intelligence system I designed, built, and deployed end
+              to end. It represents the culmination of everything I have learned so far,
+              cross-validating market, fundamental, macroeconomic, and regulatory data across four
+              independent sources to proactively monitor risk and generate fully sourced, audit-ready
+              decision memos, all within robust safety guardrails.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
