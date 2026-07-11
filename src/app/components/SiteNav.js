@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { philosophy } from "../data";
 
 const navItems = [
   { label: "About", hash: "about" },
@@ -20,17 +19,14 @@ export default function SiteNav({ active = "home" }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 glass-nav">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 text-white md:px-8">
-        <div className="flex min-w-0 items-center gap-5">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-5 py-4 text-white md:px-8">
+        <div className="flex min-w-0 items-center">
           <Link href="/" className="text-xl font-bold tracking-tight" aria-label="Abubakr Jallow home">
             AJ.
           </Link>
-          <p className="hidden max-w-[44rem] truncate text-sm tracking-wide text-slate-300 xl:block">
-            {philosophy}
-          </p>
         </div>
 
-        <div className="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex">
+        <div className="hidden flex-1 items-center justify-end gap-6 text-[0.95rem] font-medium text-slate-300 lg:flex xl:gap-7">
           <Link href="/" className={active === "home" ? "text-white" : "transition hover:text-white"}>
             Home
           </Link>
@@ -43,7 +39,7 @@ export default function SiteNav({ active = "home" }) {
             href="https://varyn-ai.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-white/70 px-4 py-2 text-sm text-white transition hover:bg-white hover:text-black"
+            className="rounded-md border border-white/70 px-4 py-2 text-[0.95rem] text-white transition hover:bg-white hover:text-black"
           >
             Varyn
           </a>
@@ -51,7 +47,7 @@ export default function SiteNav({ active = "home" }) {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-white/70 px-4 py-2 text-sm text-white transition hover:bg-white hover:text-black"
+            className="rounded-md border border-white/70 px-4 py-2 text-[0.95rem] text-white transition hover:bg-white hover:text-black"
           >
             Resume
           </a>
