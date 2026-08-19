@@ -24,14 +24,13 @@ export const experiences = [
   {
     company: "M&T Bank",
     role: "SPOC Analyst Intern",
-    date: "June 2026 - Aug 2026",
+    date: "Summer 2026",
     logo: "/mt.png",
     accent: "green",
     bullets: [
-      "Automated Scorecard/APO reporting with 39 Power Queries across 37 tabs, cutting a three-day build to under one hour.",
-      "Built a 180+ employee master roster with alias matching across 15+ source files, preventing silent record drops.",
-      "Rebuilt 12 months of Ranking/APO files and standardized Loans Worked, Speedpays, ACW, and APO reporting.",
-      "Supported $10B+ loan servicing portfolio reporting by converting raw compliance data into management-ready insights.",
+      "Automated 39 Power Queries across 37 tabs, reducing a three-day build to under one hour.",
+      "Built a 180+ employee master roster across 15+ source files, preventing silent record drops.",
+      "Standardized 12 months of reporting supporting a $10B+ loan servicing portfolio.",
     ],
   },
   {
