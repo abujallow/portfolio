@@ -22,6 +22,16 @@ export const opportunityAreas = [
 
 export const experiences = [
   {
+    company: "CVS Health",
+    role: "Incoming Corporate Finance Summer Analyst",
+    date: "Summer 2027",
+    logo: "/cvs-health.png",
+    accent: "red",
+    bullets: [
+      "Incoming Corporate Finance Summer Analyst, with an upcoming focus on financial analysis, strategic decision-making, and business performance within a leading healthcare organization.",
+    ],
+  },
+  {
     company: "M&T Bank",
     role: "SPOC Analyst Intern",
     date: "Summer 2026",
@@ -79,16 +89,16 @@ export const leadershipRoles = [
     context:
       "Direct Residence Hall Association operations through a three-year presidential tenure, overseeing annual budgets, campus programming, executive board coordination, and organizational strategy.",
     proof:
-      "Leads event planning, vendor communication, funding allocation, and campus partner collaboration while managing a cumulative budget surpassing $50,000.",
+      "Manages cumulative budgets exceeding $50,000 and leads event planning, vendor coordination, funding allocation, and campus partnerships. Secured NEACURH and NACURH affiliation and earned awards representing Canisius University at regional and national residence hall leadership initiatives.",
   },
   {
     title: "Executive Vice President",
     organization: "Alpha Kappa Psi, Delta Tau Chapter",
     tag: "Chapter Operations",
     context:
-      "Spearheads chapter operations and professional development initiatives by supporting member engagement, leadership development, and organizational planning.",
+      "Spearheads chapter operations and professional development initiatives, supporting member engagement, organizational planning, and leadership development.",
     proof:
-      "Coordinates officer functions, aligns chapter priorities, and supports funding, budgeting, financial planning, and accountability across chapter leadership.",
+      "Selected as a 2026 Alpha Kappa Psi Academy Fellow and attended the 2026 Convention in New Orleans for professional development, leadership training, and networking. Coordinates officers and supports chapter budgeting and accountability.",
   },
   {
     title: "Resident Assistant",
@@ -104,9 +114,9 @@ export const leadershipRoles = [
     organization: "Quantitative, Analytical & Writing Coursework",
     tag: "Student Support",
     context:
-      "Supports student learning across quantitative, analytical, and writing-focused coursework through individualized academic guidance.",
+      "Conducts an average of 50+ tutoring sessions per semester across mathematics, economics, English, management, and other academic disciplines.",
     proof:
-      "Develops structured explanations and practice strategies that make complex material more accessible and support student academic growth.",
+      "Develops individualized explanations, structured practice strategies, and problem-solving techniques that simplify complex material, build academic confidence, and support student learning.",
   },
 ];
 

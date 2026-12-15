@@ -231,9 +231,9 @@ export default function Home() {
 
           <div className="space-y-5 text-base leading-8 text-slate-400">
             <p>
-              I am a student at Canisius University studying Finance and Data Science, focused on
-              building practical, data-driven systems within financial markets, operations, and risk
-              management.
+              I am pursuing a double major in Finance and Data Science at Canisius University,
+              where I focus on building practical, data-driven systems for financial markets,
+              operations, and risk management.
             </p>
             <p>
               Beyond technical work, I am deeply engaged in campus life, where I have developed a
@@ -392,20 +392,24 @@ export default function Home() {
               AI Risk Intelligence Command System
             </h3>
             <p className="mt-5 leading-8 text-slate-400">
-              Varyn is a local-first AI risk intelligence system I designed, built, and deployed end
-              to end. It represents the culmination of everything I have learned so far,
-              cross-validating market, fundamental, macroeconomic, and regulatory data across four
-              independent sources to proactively monitor risk and generate fully sourced, audit-ready
-              decision memos, all within robust safety guardrails.
+              Varyn AI combines streaming conversation and adaptive voice with structured
+              financial research, interactive data, and market monitoring in a responsive command
+              deck. It draws on Yahoo Finance, SEC EDGAR, FRED, and CFPB for market, fundamental,
+              macroeconomic, and regulatory research, with clear source, freshness, and availability
+              indicators. Persistent owner memory stays separate from public demo sessions. Secure
+              authentication, request protection, rate limiting, operational monitoring, and recovery
+              safeguards support privacy and graceful failure handling. I built Varyn end to end,
+              applying finance, data science, AI, software engineering, and operational risk
+              management.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                "Live & Deployed",
-                "4 Independent Data Sources",
-                "Confirmation Gates & Audit Trails",
-                "Exportable Risk Memos",
-                "Proactive Risk Monitoring",
+                "Streaming AI & Adaptive Voice",
+                "Source-Backed Research",
+                "Market Monitoring",
+                "Private Owner Memory",
+                "Operational Resilience",
               ].map((tag) => (
                 <span
                   key={tag}
