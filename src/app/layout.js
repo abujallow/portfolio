@@ -1,29 +1,14 @@
 import "./globals.css";
-
+const base="https://abubakrjallow.vercel.app";
 export const metadata = {
+  metadataBase:new URL(base),
   title: "Abubakr Jallow | Finance & Data Science Portfolio",
-  description:
-    "Portfolio for Abubakr Jallow, a Finance and Data Science student building practical systems across analytics, risk, operations, technology, and financial decision-making.",
-  openGraph: {
-    title: "Abubakr Jallow | Finance & Data Science Portfolio",
-    description:
-      "Projects, experience, and leadership at the intersection of finance, data science, risk, operations, and technology.",
-    type: "website",
-    images: [
-      {
-        url: "https://abubakrjallow.vercel.app/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Abubakr Jallow - Finance, Data Science, and Risk Intelligence",
-      },
-    ],
-  },
+  description:"Finance and Data Science student at Canisius University focused on financial systems, enterprise and operational risk, and intelligent automation.",
+  alternates:{canonical:"/"},
+  openGraph:{title:"Abubakr Jallow | Finance & Data Science",description:"Experience, project case studies and interactive operational risk analytics.",type:"website",url:base,images:[{url:"/og-image.png",width:1200,height:630,alt:"Abubakr Jallow — Finance and Data Science"}]},
+  twitter:{card:"summary_large_image",title:"Abubakr Jallow | Finance & Data Science",description:"Experience, projects and interactive risk analytics.",images:["/og-image.png"]},
 };
-
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
+const person={"@context":"https://schema.org","@type":"Person",name:"Abubakr Jallow",url:base,image:base+"/Canisius_Headshots-155.jpg",affiliation:{"@type":"CollegeOrUniversity",name:"Canisius University"},sameAs:["https://github.com/abujallow","https://www.linkedin.com/in/abubakr1/"],knowsAbout:["Finance","Data Science","Operational Risk Management","Enterprise Risk Management"]};
+export default function RootLayout({children}){
+ return <html lang="en" className="h-full"><body className="min-h-full flex flex-col"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(person).replace(/</g,"\\u003c")}}/>{children}</body></html>;
 }

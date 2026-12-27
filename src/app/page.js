@@ -3,9 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import emailjs from "@emailjs/browser";
-import CountUp from "react-countup";
-import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -26,22 +23,20 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import SiteNav from "./components/SiteNav";
+import LeadershipGallery from "./components/LeadershipGallery";
+import ProjectExplorer from "./components/ProjectExplorer";
+import {studyProjects} from "./lib/case-studies";
 import {
   experiences,
   focusTags,
   leadershipRoles,
   opportunityAreas,
-  philosophy,
-  projects,
-  proofHighlights,
   proofMetrics,
   skillGroups,
 } from "./data";
 
 const focusIcons = [Shield, LineChart, Brain, Gauge, GitBranch, Target];
-const metricIcons = [Briefcase, Users, TrendingUp, Code, DollarSign];
-const featuredProjects = projects.filter((project) => project.featured);
-const additionalProjects = projects.filter((project) => !project.featured);
+const metricIcons = [Briefcase, Users, TrendingUp, Code, DollarSign, Users];
 
 const accentStyles = {
   green: {
@@ -72,6 +67,7 @@ export default function Home() {
 
   const sendEmail = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     setIsSending(true);
     setFormStatus({ type: "idle", message: "" });
 
@@ -79,10 +75,10 @@ export default function Home() {
       await emailjs.sendForm(
         "service_rdf1y8z",
         "template_2em9bla",
-        event.currentTarget,
+        form,
         "x3uO77Ckyycga9JaE"
       );
-      event.currentTarget.reset();
+      form.reset();
       setFormStatus({
         type: "success",
         message: "Thanks. Your message was sent successfully.",
@@ -98,44 +94,27 @@ export default function Home() {
   };
 
   return (
-    <main id="top" className="min-h-screen bg-black text-white">
+    <>
       <SiteNav active="home" />
+      <main id="main-content" className="min-h-screen bg-black text-white">
 
       <section className="section-shell grid gap-12 py-18 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
+        <div className="hero-reveal">
           <p className="eyebrow mb-4">Finance / Data Science / Risk & Operations</p>
           <h1 className="max-w-3xl text-5xl font-bold tracking-tight text-white md:text-7xl">
             Abubakr Jallow
           </h1>
 
-          <TypeAnimation
-            sequence={[
-              "Building financial systems with practical data science.",
-              1800,
-              "Turning uncertainty into measurable decision support.",
-              1800,
-              philosophy,
-              2600,
-            ]}
-            wrapper="p"
-            speed={52}
-            repeat={Infinity}
-            className="mt-6 min-h-16 max-w-2xl text-xl leading-relaxed text-slate-300 md:text-2xl"
-          />
-
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-400">
-            I build data-driven systems for financial decision-making under uncertainty, combining
-            analytics, risk modeling, and real-world operational impact.
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-slate-200 md:text-2xl">
+            Finance and Data Science student at Canisius University.
           </p>
-
-          <div className="mt-6 max-w-2xl rounded-lg border border-white/10 bg-white/[0.035] p-4">
-            <p className="text-sm leading-6 text-slate-300">
-              Exploring internship opportunities across finance, data analytics, risk, operations,
-              technology, financial services, and business analytics.
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-400">
+            I build analytical tools and intelligent systems to help organizations understand uncertainty,
+            strengthen controls, and make informed financial decisions.
+          </p>
+          <div className="mt-6 max-w-2xl rounded-lg border border-emerald-400/20 bg-emerald-400/[0.035] p-4">
+            <p className="text-sm font-semibold leading-6 text-emerald-300">
+              Incoming Corporate Finance Summer Analyst · CVS Health · 2027
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {opportunityAreas.map((area) => (
@@ -154,7 +133,10 @@ export default function Home() {
               href="#projects"
               className="rounded-md bg-white px-5 py-3 font-semibold text-black transition hover:-translate-y-0.5 hover:bg-slate-200"
             >
-              View Projects
+              Explore My Work
+            </Link>
+            <Link href="/risk-lab" className="rounded-md border border-emerald-400/60 px-5 py-3 font-semibold text-emerald-300 transition hover:bg-emerald-400/10">
+              Explore Risk Lab
             </Link>
             <Link
               href="#contact"
@@ -162,6 +144,7 @@ export default function Home() {
             >
               Contact
             </Link>
+            <a className="rounded-md border border-white/20 px-5 py-3 font-semibold text-slate-200 hover:border-white/70" href="/resume.pdf" target="_blank" rel="noreferrer">Resume <span className="sr-only">(opens in new tab)</span></a>
             <a
               href="https://www.linkedin.com/in/abubakr1/"
               target="_blank"
@@ -181,14 +164,9 @@ export default function Home() {
               <Github size={20} />
             </a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="relative mx-auto w-full max-w-md"
-        >
+        <div className="relative mx-auto w-full max-w-md hero-reveal">
           <div className="absolute -inset-4 rounded-3xl border border-white/10 bg-white/[0.03]" />
           <Image
             src="/Canisius_Headshots-155.jpg"
@@ -200,10 +178,12 @@ export default function Home() {
             className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl"
           />
           <div className="relative mt-4 rounded-lg border border-white/10 bg-white/[0.04] p-4 text-sm text-slate-300">
-            <span className="font-semibold text-white">Junior-year focus:</span> finance, data
-            science, risk, operations, and measurable service.
+            <div className="flex flex-wrap justify-between gap-3">
+              <span><strong className="text-white">3.78</strong> cumulative GPA</span>
+              <span><strong className="text-white">May 2028</strong> graduation</span>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <Section id="about" eyebrow="Background" title="Philosophy & Background">
@@ -249,6 +229,21 @@ export default function Home() {
         </div>
       </div>
     </Section>
+
+      <Section id="education" eyebrow="Academic profile" title="Education">
+        <div className="grid gap-6 rounded-xl border border-white/10 bg-white/[0.025] p-6 md:grid-cols-[1fr_1fr] md:p-8">
+          <div>
+            <p className="text-sm font-medium text-emerald-300">Buffalo, New York</p>
+            <h3 className="mt-2 text-2xl font-semibold">Canisius University</h3>
+            <p className="mt-3 text-lg text-slate-300">B.S. Finance &amp; B.S. Data Science</p>
+            <div className="mt-6 flex flex-wrap gap-6"><div><p className="text-3xl font-semibold text-white">3.78<span className="text-base text-slate-400"> / 4.00</span></p><p className="mt-1 text-sm text-slate-400">Cumulative GPA</p></div><div><p className="text-3xl font-semibold text-white">May 2028</p><p className="mt-1 text-sm text-slate-400">Expected graduation</p></div></div>
+          </div>
+          <div className="md:border-l md:border-white/10 md:pl-8">
+            <h4 className="font-semibold">Selected completed coursework</h4>
+            <ul className="mt-4 grid gap-3 text-slate-300 sm:grid-cols-2">{["Calculus III","Business Statistics","Money and the Economy","Introduction to Management"].map(course=><li className="flex items-center gap-2" key={course}><BadgeCheck size={16} className="shrink-0 text-emerald-300"/>{course}</li>)}</ul>
+          </div>
+        </div>
+      </Section>
 
       <Section id="experience" eyebrow="Professional Proof" title="Experience">
         <div className="space-y-5">
@@ -309,15 +304,16 @@ export default function Home() {
               </div>
               <p className="mt-4 leading-7 text-slate-400">{role.context}</p>
               <p className="mt-4 text-sm leading-6 text-slate-300">
-                <span className="font-semibold text-white">Signal:</span> {role.proof}
+                {role.proof}
               </p>
             </article>
           ))}
         </div>
+        <LeadershipGallery photos={[]}/>
       </Section>
 
       <Section id="skills" eyebrow="Capabilities" title="Skills">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {skillGroups.map((group) => (
             <article key={group.title} className="rounded-lg border border-white/10 bg-white/[0.035] p-6">
               <h3 className="text-lg font-semibold">{group.title}</h3>
@@ -336,38 +332,16 @@ export default function Home() {
         </div>
       </Section>
 
-      <section className="border-t border-white/10 py-14">
-        <div className="relative overflow-hidden border-y border-white/10 py-4">
-          <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-black to-transparent" />
-          <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-black to-transparent" />
-          <div className="animate-scroll flex w-max gap-12 text-sm text-slate-400">
-            {[...proofHighlights, ...proofHighlights].map((highlight, index) => (
-              <span key={`${highlight}-${index}`}>{highlight}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="section-shell mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <section aria-label="Professional impact metrics" className="border-t border-white/10 py-14">
+        <div className="section-shell grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {proofMetrics.map((metric, index) => {
             const Icon = metricIcons[index];
-            const numeric = metric.value.replace(/[^0-9]/g, "");
             return (
               <article key={metric.label} className="rounded-lg border border-white/10 bg-white/[0.025] p-5">
-                <Icon className="mb-3 text-slate-400" size={22} />
-                <p className="text-3xl font-bold tracking-tight">
-                  {numeric ? (
-                    <>
-                      {metric.value.startsWith("$") && "$"}
-                      <CountUp end={Number(numeric)} duration={2.4} separator="," />
-                      {metric.value.endsWith("+") && "+"}
-                      {metric.value.endsWith("%") && "%"}
-                    </>
-                  ) : (
-                    metric.value
-                  )}
-                </p>
+                <Icon className="mb-3 text-emerald-300" size={22} aria-hidden />
+                <p className="text-3xl font-bold tracking-tight tabular-nums">{metric.value}</p>
                 <p className="mt-1 text-sm font-medium text-slate-200">{metric.label}</p>
-                <p className="mt-2 text-xs leading-5 text-slate-500">{metric.detail}</p>
+                <p className="mt-2 text-xs leading-5 text-slate-400">{metric.detail}</p>
               </article>
             );
           })}
@@ -392,15 +366,7 @@ export default function Home() {
               AI Risk Intelligence Command System
             </h3>
             <p className="mt-5 leading-8 text-slate-400">
-              Varyn AI combines streaming conversation and adaptive voice with structured
-              financial research, interactive data, and market monitoring in a responsive command
-              deck. It draws on Yahoo Finance, SEC EDGAR, FRED, and CFPB for market, fundamental,
-              macroeconomic, and regulatory research, with clear source, freshness, and availability
-              indicators. Persistent owner memory stays separate from public demo sessions. Secure
-              authentication, request protection, rate limiting, operational monitoring, and recovery
-              safeguards support privacy and graceful failure handling. I built Varyn end to end,
-              applying finance, data science, AI, software engineering, and operational risk
-              management.
+              Varyn AI brings conversational intelligence, structured research and market monitoring into a single financial research platform. It integrates public market, company, macroeconomic and regulatory sources, provides voice interaction, and supports source-backed risk memos with review and report export. Built end to end with operational resilience, privacy and transparent sourcing in mind.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -421,11 +387,12 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/projects/varyn" className="rounded-md bg-white px-5 py-3 font-semibold text-black transition hover:bg-slate-200">Read case study</Link>
               <a
                 href="https://varyn-ai.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 font-semibold text-black transition hover:-translate-y-0.5 hover:bg-slate-200"
+                className="inline-flex items-center gap-2 rounded-md border border-white/70 px-5 py-3 font-semibold text-white transition hover:bg-white hover:text-black"
               >
                 Try Varyn Live <ArrowUpRight size={17} />
               </a>
@@ -442,101 +409,23 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="projects" eyebrow="Selected Work" title="Projects">
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <article
-              key={project.title}
-              className="group flex h-full flex-col overflow-hidden rounded-lg border border-green-300/35 bg-white/[0.025] transition hover:-translate-y-1 hover:bg-white/[0.045]"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <span className="rounded-full border border-green-300/30 px-2.5 py-1 text-xs font-medium text-green-300">
-                    Featured
-                  </span>
-                  <span className="text-xs text-slate-500">{project.tags[0]}</span>
-                </div>
-                <h3 className="text-xl font-semibold">{project.title}</h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-md border border-white/10 px-2 py-1 text-xs text-slate-300">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-4 text-sm leading-6 text-slate-400">{project.description}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-300">
-                  <span className="font-semibold text-white">Why it matters:</span> {project.impact}
-                </p>
-                <ul className="mt-4 grid gap-2 text-sm leading-6 text-slate-400">
-                  {project.proof.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-300" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-fit items-center gap-2 rounded-md border border-white/40 px-4 py-2 text-sm font-medium transition hover:bg-white hover:text-black"
-                >
-                  GitHub <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+      <Section id="projects" eyebrow="Selected work" title="Projects">
+        <ProjectExplorer projects={studyProjects} compact />
+        <div className="mt-8 text-center"><Link href="/projects" className="lab-button secondary">Browse all case studies <ArrowUpRight size={15}/></Link></div>
+      </Section>
 
-        <div className="mt-10 border-t border-white/10 pt-8">
-          <h3 className="text-lg font-semibold text-white">Additional Projects</h3>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {additionalProjects.map((project) => (
-              <article
-                key={project.title}
-                className="flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.045]"
-              >
-                <h4 className="text-lg font-semibold text-white">{project.title}</h4>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-white/10 px-2 py-1 text-xs text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-4 text-sm leading-6 text-slate-400">{project.impact}</p>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-sm font-medium text-slate-200 transition hover:text-white"
-                >
-                  View Source <ArrowUpRight size={15} />
-                </a>
-              </article>
-            ))}
-          </div>
+      <Section id="risk-lab" eyebrow="Interactive analytics" title="Risk Lab">
+        <div className="grid items-center gap-8 rounded-xl border border-emerald-400/20 bg-[#0b120e] p-6 md:grid-cols-2 md:p-8">
+          <div><h3 className="text-2xl font-semibold">Explore risk in practice</h3><p className="mt-3 text-slate-400 leading-7">Work through synthetic operational scenarios, assess controls, monitor indicators and simulate losses. Seven interactive tools demonstrate enterprise risk management and quantitative analysis.</p><Link href="/risk-lab" className="lab-button primary mt-6">Open Risk Lab <ArrowUpRight size={16}/></Link></div>
+          <div className="grid grid-cols-2 gap-3">{["Risk heat map","RCSA","Key risk indicators","Monte Carlo","Loss events","Scenario analysis","Internal controls"].map(name=><div key={name} className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm text-slate-200">{name}</div>)}</div>
         </div>
       </Section>
 
       <Section id="contact" eyebrow="Next Step" title="Contact">
         <div className="mx-auto max-w-3xl">
           <p className="mx-auto mb-9 max-w-2xl text-center leading-7 text-slate-400">
-            Open to internships and opportunities across finance, data analytics, risk,
-            operations, technology, financial services, and business analytics.
+            I welcome conversations about enterprise and operational risk, corporate finance,
+            financial analytics, and opportunities aligned with my May 2028 graduation.
           </p>
           <div className="mb-5 text-center">
             <a
@@ -605,20 +494,15 @@ export default function Home() {
           </form>
         </div>
       </Section>
+    <footer className="section-shell border-t border-white/10 py-8 text-sm text-slate-400">Abubakr Jallow · Finance &amp; Data Science</footer>
     </main>
+    </>
   );
 }
 
 function Section({ id, eyebrow, title, children }) {
   return (
-    <motion.section
-      id={id}
-      className="border-t border-white/10 py-20 md:py-24"
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65 }}
-      viewport={{ once: true, margin: "-80px" }}
-    >
+    <section id={id} className="border-t border-white/10 py-16 md:py-20">
       <div className="section-shell">
         <div className="mb-10 text-center">
           <p className="eyebrow mb-3">{eyebrow}</p>
@@ -626,6 +510,6 @@ function Section({ id, eyebrow, title, children }) {
         </div>
         {children}
       </div>
-    </motion.section>
+    </section>
   );
 }

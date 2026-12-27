@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "preview": "powershell -ExecutionPolicy Bypass -File ./preview-enhanced.ps1",
-    "rebuild": "next build"
+    "rebuild": "next build",
+    "test": "node --test tests/risk.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -22,6 +24,8 @@
     "react-type-animation": "^3.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "16.2.0",

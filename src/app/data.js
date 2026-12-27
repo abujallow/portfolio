@@ -11,13 +11,12 @@ export const focusTags = [
 ];
 
 export const opportunityAreas = [
-  "Finance",
-  "Data Analytics",
-  "Risk",
-  "Operations",
-  "Technology",
-  "Financial Services",
-  "Business Analytics",
+  "Enterprise Risk Management",
+  "Operational Risk Management",
+  "Corporate Finance",
+  "Financial Analytics",
+  "Internal Audit",
+  "Intelligent Automation",
 ];
 
 export const experiences = [
@@ -121,31 +120,25 @@ export const leadershipRoles = [
 ];
 
 export const skillGroups = [
-  {
-    title: "Languages",
-    items: ["Python", "Java", "SQL", "Excel", "VBA", "JavaScript", "AWS", "LaTeX"],
-  },
-  {
-    title: "Frameworks & Tools",
-    items: ["FastAPI", "Flask", "Git", "APIs", "Power BI", "Tableau", "IntelliJ", "Boto3"],
-  },
-  {
-    title: "Data & Analysis",
-    items: ["Pandas", "NumPy", "Scikit-learn", "Financial Modeling", "KPI Reporting", "Forecasting"],
-  },
+  { title: "Programming & Query Languages", items: ["Python", "Java", "SQL", "JavaScript", "VBA"] },
+  { title: "Data Science & Analytics", items: ["Pandas", "NumPy", "Scikit-learn", "Regression Modeling", "Statistical Analysis", "Data Visualization"] },
+  { title: "Financial & Business Analytics", items: ["Financial Modeling", "KPI Reporting", "Forecasting", "Excel", "Power Query", "Power BI", "Tableau"] },
+  { title: "Frameworks & Engineering", items: ["FastAPI", "Flask", "Git", "REST APIs", "AWS", "Boto3"] },
+  { title: "Documentation & Development", items: ["LaTeX", "IntelliJ"] },
 ];
 
 export const proofMetrics = [
-  { label: "Internships", value: "3+", detail: "Banking, public sector, and operations" },
-  { label: "Residents Impacted", value: "20,000+", detail: "Operational frameworks for public service" },
-  { label: "Efficiency Improvement", value: "75%", detail: "Measured process and workflow gains" },
-  { label: "Technical Projects", value: "7+", detail: "Finance, risk, data, and backend systems" },
-  { label: "Budget Managed", value: "$50,000+", detail: "Cumulative campus leadership budget responsibility" },
+  { label: "Completed internships", value: "4", detail: "+ Incoming CVS Health role in 2027" },
+  { label: "Residents served", value: "20,000+", detail: "Public-sector operational frameworks" },
+  { label: "Processing time reduction", value: "83%", detail: "City of Buffalo: 12 days to 2 days (rounded)" },
+  { label: "Technical projects", value: "7", detail: "Six selected projects and Varyn AI" },
+  { label: "Leadership budgets", value: "$50,000+", detail: "Cumulative campus responsibility" },
+  { label: "Tutoring sessions", value: "50+", detail: "Average per academic semester" },
 ];
 
 export const proofHighlights = [
   "Built regression models using census data",
-  "Reduced service processing time by 80%",
+  "Reduced service processing time from 12 days to 2 days",
   "Automated workflows across 250+ records",
   "Led initiatives impacting 70+ participants",
   "Developed real-time risk monitoring systems",
