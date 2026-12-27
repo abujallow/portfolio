@@ -11,7 +11,7 @@ export async function generateMetadata({params}){const {slug}=await params;const
 export default async function Study({params}){
  const {slug}=await params,p=allStudies.find(x=>x.slug===slug);
  if(!p)notFound();
- return <><SiteNav active="projects"/><main id="main-content" className="section-shell py-12 md:py-16">
+ return <><SiteNav active="projects"/><main id="main-content" className="section-shell w-full py-12 md:py-16">
  <Link href="/projects" className="text-sm text-slate-400 hover:text-white">← All projects</Link>
  <header className="mt-8 grid gap-8 items-center lg:grid-cols-[1fr_1fr]">
  <div><p className="eyebrow">{slug==="varyn"?"Flagship project":"Technical case study"}</p><h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{p.title}</h1><p className="mt-5 text-lg leading-8 text-slate-300">{p.description}</p><div className="mt-5 flex flex-wrap gap-2">{p.tags.map(t=><span key={t} className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-slate-300">{t}</span>)}</div><div className="mt-7 flex flex-wrap gap-3"><a className="lab-button primary" href="#demonstration">Explore demonstration</a>{p.sourceAvailable?<a className="lab-button secondary" href={p.github} target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={16}/></a>:<span className="text-sm self-center text-slate-400">Original source currently unavailable</span>}{slug==="varyn"&&<a href="https://varyn-ai.vercel.app/" className="lab-button secondary" target="_blank" rel="noreferrer">Open Varyn live <ArrowUpRight size={16}/></a>}</div></div>
