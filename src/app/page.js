@@ -99,7 +99,7 @@ export default function Home() {
       <SiteNav active="home" />
       <main id="main-content" className="min-h-screen bg-black text-white">
 
-      <section className="section-shell grid gap-12 py-18 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-24">
+      <section className="section-shell grid gap-12 pt-6 pb-18 md:grid-cols-[1.05fr_0.95fr] md:items-center md:pb-24 lg:pt-1.5">
         <div className="hero-reveal">
           <p className="eyebrow mb-4">Finance / Data Science / Risk & Operations</p>
           <h1 className="max-w-3xl text-5xl font-bold tracking-tight text-white md:text-7xl">
@@ -168,7 +168,7 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md hero-reveal">
-          <div className="absolute -inset-4 rounded-3xl border border-white/10 bg-white/[0.03]" />
+          <div className="absolute -inset-4 lg:top-0 rounded-3xl border border-white/10 bg-white/[0.03]" />
           <Image
             src="/Canisius_Headshots-155.jpg"
             alt="Portrait of Abubakr Jallow"
