@@ -240,7 +240,7 @@ export default function Home() {
           </div>
           <div className="md:border-l md:border-white/10 md:pl-8">
             <h4 className="font-semibold">Selected completed coursework</h4>
-            <ul className="mt-4 grid gap-3 text-slate-300 sm:grid-cols-2">{["Calculus III","Business Statistics","Money and the Economy","Introduction to Management"].map(course=><li className="flex items-center gap-2" key={course}><BadgeCheck size={16} className="shrink-0 text-emerald-300"/>{course}</li>)}</ul>
+            <ul className="mt-4 grid gap-3 text-slate-300 sm:grid-cols-2">{["Data Structures","Algorithms","Large Scale Programming","Linear Algebra","Business Statistics","Financial Analysis","Calculus I","Calculus II","Calculus III"].map(course=><li className="flex items-center gap-2" key={course}><BadgeCheck size={16} className="shrink-0 text-emerald-300"/>{course}</li>)}</ul>
           </div>
         </div>
       </Section>
