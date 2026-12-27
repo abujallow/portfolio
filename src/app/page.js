@@ -176,7 +176,7 @@ export default function Home() {
             height={900}
             priority
             sizes="(max-width: 768px) 90vw, 420px"
-            className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl"
+            className="relative aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl lg:mx-auto lg:mt-6 lg:w-[calc(100%-1rem)]"
           />
           <div className="relative mt-4 rounded-lg border border-white/10 bg-white/[0.04] p-4 text-sm text-slate-300">
             <div className="flex flex-wrap justify-between gap-3">
