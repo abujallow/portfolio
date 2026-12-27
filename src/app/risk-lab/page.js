@@ -15,6 +15,5 @@ export default function RiskLabPage(){
     <div className="rounded-md border border-emerald-400/25 bg-emerald-400/5 px-3 py-2 text-xs font-medium text-emerald-300">Synthetic data · Educational use</div>
    </div>
    <RiskLab/>
-   <footer className="mt-12 border-t border-white/10 pt-6 text-sm leading-6 text-slate-400">All scenarios, data and outcomes in Risk Lab are illustrative. This environment does not provide financial, regulatory, lending or audit advice. No data is sent to a server.</footer>
   </div></main></>;
 }
