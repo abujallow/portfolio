@@ -25,6 +25,7 @@ import { useState } from "react";
 import SiteNav from "./components/SiteNav";
 import LeadershipGallery from "./components/LeadershipGallery";
 import ProjectExplorer from "./components/ProjectExplorer";
+import ExperienceImpact from "./components/ExperienceImpact";
 import {studyProjects} from "./lib/case-studies";
 import {
   experiences,
@@ -274,6 +275,7 @@ export default function Home() {
                       {experience.date}
                     </span>
                   </div>
+                  {experience.impact && <ExperienceImpact impact={experience.impact} />}
                   <ul className="mt-4 grid gap-2 text-slate-400">
                     {experience.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-3">

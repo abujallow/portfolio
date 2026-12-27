@@ -15,7 +15,6 @@ export const varyn={
  impact:"End-to-end product development across finance, software engineering, data analysis and operational resilience.",
  github:"https://github.com/abujallow/varyn",sourceAvailable:true,
  problem:"Market, macroeconomic, company and regulatory information is fragmented. Varyn brings it together in a research workflow where references, uncertainty and operational availability matter.",
- architecture:["Next.js research interface","Python / FastAPI research agent","Public financial sources + cited analysis","Approval and risk memo export"],
  method:"The documented system integrates Yahoo Finance, SEC EDGAR, FRED and CFPB; the public interface supports streamed responses and voice interaction. Access boundaries separate public demonstrations from owner-only information. Risk memos can be reviewed and exported in PDF, HTML and Markdown.",
  validation:"The December operational handover records successful production acceptance of SEC-backed bank and corporate filing paths and approved report exports, alongside health, security, streaming and voice checks. These are historical release results reported in the project documentation, not a fresh execution of the full Varyn test suite.",
  limits:"External data providers may become delayed or unavailable. AI-generated analysis needs source review, and the public demonstration has usage constraints. It is informational research, not a regulated financial decision system.",

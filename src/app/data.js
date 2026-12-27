@@ -36,8 +36,8 @@ export const experiences = [
     date: "Summer 2026",
     logo: "/mt.png",
     accent: "green",
+    impact: { label: "Reporting build", context: "Automated 39 Power Queries across 37 tabs", before: "3 days", after: "Under 1 hour" },
     bullets: [
-      "Automated 39 Power Queries across 37 tabs, reducing a three-day build to under one hour.",
       "Built a 180+ employee master roster across 15+ source files, preventing silent record drops.",
       "Standardized 12 months of reporting supporting a $10B+ loan servicing portfolio.",
     ],
@@ -48,9 +48,9 @@ export const experiences = [
     date: "Summer 2025",
     logo: "/buffalo.png",
     accent: "blue",
+    impact: { label: "Service processing", beforeDays: 12, afterDays: 2 },
     bullets: [
       "Developed operational frameworks serving 20,000+ residents.",
-      "Reduced service processing time from 12 days to 2 days.",
       "Built regression models using census data to analyze community trends.",
     ],
   },
@@ -72,9 +72,9 @@ export const experiences = [
     date: "Summer 2023",
     logo: "/northland.png",
     accent: "slate",
+    impact: { label: "Processing with validation systems", beforeDays: 6, afterDays: 4 },
     bullets: [
       "Automated workflows reducing manual entry by 40% across a 250+ vehicle fleet database.",
-      "Cut processing time from 6 days to 4 days through validation systems.",
       "Improved data accuracy to 95%+ through cross-team collaboration.",
     ],
   },

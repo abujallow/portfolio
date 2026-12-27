@@ -1,0 +1,79 @@
+.diagram {
+  padding: 24px 7% 18px;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  background: radial-gradient(#ffffff12 1px, transparent 1px) 0 0 / 16px 16px, #080e0c;
+}
+
+.stack {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 0 7% 22px;
+  border-inline: 1px dashed #34705b;
+}
+
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: 4px 23% 22px;
+  border-inline: 1px solid #4d8b75;
+}
+
+.plate, .guard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d2e2db;
+  transition: color .18s, transform .18s;
+}
+
+.plate { padding: 0 10%; isolation: isolate; }
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px;
+  border: 1px solid #466158;
+  background: linear-gradient(115deg, #1b322c, #101b18);
+  box-shadow: 0 5px #172820, 0 6px #39534a;
+  transform: skewX(-28deg);
+}
+
+.plate:hover, .guard:hover { color: #fff; }
+.plate:hover::before, .guard:hover { border-color: #7bba9d; }
+.plate[aria-pressed=true], .guard[aria-pressed=true] { color: #a7f3d0; }
+.plate[aria-pressed=true]::before, .guard[aria-pressed=true] {
+  background: linear-gradient(115deg, #104b38, #0b2920);
+  border-color: #34d399;
+  box-shadow: 0 4px #09553d, 0 5px #34d399, 0 8px 22px #10b98120;
+}
+.plate[aria-pressed=true] { transform: translateY(-3px); }
+.guard {
+  width: 100%;
+  border: 1px solid #34705b;
+  background: #101f1a;
+  border-radius: 8px;
+}
+.detail { display: grid; }
+.detail > div { grid-area: 1 / 1; }
+
+@media (max-width: 767px) {
+  .diagram { padding: 12px; }
+  .stack { grid-template-columns: repeat(2, 1fr); padding: 0 0 10px; gap: 10px; border: 0; }
+  .stack::before, .plate span { display: none; }
+  .plate { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: 13px; }
+  .plate::before { transform: none; }
+  .plate[aria-pressed=true] { transform: none; }
+}
+@media (max-width: 374px) {
+  .diagram { padding: 8px; }
+  .plate { font-size: 12px; }
+}

@@ -60,3 +60,39 @@ test("unpublished insights and invalid project slugs remain unavailable",async({
  for(const path of ["/insights","/insights/not-approved","/projects/unknown"])expect((await request.get(path)).status()).toBe(404);
  const sitemap=await (await request.get("/sitemap.xml")).text();expect(sitemap.includes("/insights")).toBeFalsy();
 });
+
+test("experience comparisons preserve time units and verified reductions", async ({page}) => {
+  await page.goto("/");
+  const figures = page.locator("#experience figure");
+  await expect(figures).toHaveCount(3);
+  await expect(figures.nth(0)).toContainText("39 Power Queries across 37 tabs");
+  await expect(figures.nth(0)).not.toContainText("%");
+  await expect(figures.nth(1)).toContainText("83.3%");
+  await expect(figures.nth(2)).toContainText("33.3%");
+  await expect(figures.locator("dd")).toHaveText(["3 days", "Under 1 hour", "12 days", "2 days", "6 days", "4 days"]);
+});
+
+test("Varyn architecture supports keyboard selection without shifting the next section", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  const controls = page.getByRole("group", {name:"Architecture layers"}).getByRole("button");
+  const names = ["Presentation", "Communication", "Intelligence", "Data integration", "Risk intelligence", "Reporting", "Security & resilience"];
+  const detail = page.locator("#layer-detail");
+  for (const width of [1440, 768, 320]) {
+    await page.setViewportSize({width, height:850});
+    await page.goto("/projects/varyn");
+    await expect(controls).toHaveCount(names.length);
+    const top = () => page.locator("#demonstration").evaluate(el => el.offsetTop);
+    const initial = await top();
+    await controls.first().focus();
+    for (let i=0; i<names.length; i++) {
+      if (i) await page.keyboard.press("Tab");
+      await expect(controls.nth(i)).toBeFocused();
+      await page.keyboard.press(i % 2 ? "Space" : "Enter");
+      await expect(controls.nth(i)).toHaveAttribute("aria-pressed","true");
+      await expect(controls.nth(i)).toHaveAccessibleName(names[i]);
+      await expect(detail.locator("p:visible").first()).toHaveText(names[i]);
+      expect(await top()).toBe(initial);
+    }
+    await expect(detail.locator("div:visible").first()).toContainText("Rate limits");
+  }
+});
